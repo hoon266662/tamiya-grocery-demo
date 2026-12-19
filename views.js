@@ -26,9 +26,6 @@ function orderMessage(o){
   lines.push('الدفع عند الاستلام');
   return lines.join('\n');
 }
-function waLink(text){
-  return 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(text);
-}
 
 /* ---------- السلة ---------- */
 function renderCartPage(){
@@ -79,7 +76,7 @@ function renderCartPage(){
       </button>
       <button class="btn ghost sm" onclick="if(confirm('تمسح السلة؟')){localStorage.removeItem('${K.cart}');render();}">امسح السلة</button>
     </div>
-    <div class="wa-note">الطلب بيتبعت لصاحب المحل على واتساب، ومفيش دفع أونلاين.</div>
+    <div class="wa-note">في النسخة الحقيقية الطلب بيتبعت لصاحب المحل على واتساب. دي نسخة تجريبية — مفيش أي إرسال.</div>
   </div>`;
 }
 
@@ -95,6 +92,7 @@ function renderCheckoutPage(){
       <h2>إتمام الطلب</h2>
     </div>
     <form id="coForm" novalidate>
+      <div class="notice-banner">متكتبش بياناتك الحقيقية، ده عرض تجريبي</div>
       <div class="card">
         <div class="field"><label for="nm">الاسم <i>*</i></label>
           <input id="nm" name="nm" autocomplete="name" placeholder="اسمك زي ما تحب المحل ينادي عليك">
@@ -120,10 +118,10 @@ function renderCheckoutPage(){
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2F6B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 11h20"/></svg>
         <div>الدفع عند الاستلام — مفيش دفع أونلاين ومفيش تسجيل حساب.</div>
       </div>
-      <div style="margin-top:14px"><button class="btn" type="submit">إرسال الطلب على واتساب
+      <div style="margin-top:14px"><button class="btn" type="submit">معاينة الطلب (بدون إرسال)
         <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.2.1.4.1.6-.1l.9-1c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg>
       </button></div>
-      <div class="wa-note">هيتفتح واتساب برسالة فيها الطلب كامل، وتبعتها لصاحب المحل.</div>
+      <div class="wa-note">الطلب مش هيتبعت لأي حد. هتشوف شكل الرسالة الجاهزة على الشاشة بس.</div>
     </form>
   </div>`;
 }
@@ -161,7 +159,6 @@ function submitOrder(){
   sessionStorage.setItem('bqala_last_order', JSON.stringify(order));
   localStorage.removeItem(K.cart);
   location.hash = '#/done';
-  setTimeout(()=>{ window.open(waLink(msg), '_blank'); }, 250);
 }
 
 /* ---------- التأكيد ---------- */
@@ -171,21 +168,22 @@ function renderDonePage(){
   if(!o) return '<div class="wrap"><div class="card empty">مفيش طلب</div><div style="margin-top:12px"><button class="btn" onclick="go(\'#/\')">رجوع للمتجر</button></div></div>';
   const msg = orderMessage(o);
   return `<div class="wrap">
+    <div class="notice-banner" style="margin-top:14px">دي نسخة تجريبية — الطلب مش هيتبعت لأي حد ومش هيوصل لأي رقم.</div>
     <div class="done-wrap">
       <div class="tick"><svg viewBox="0 0 64 64" fill="none" stroke="#2F6B4F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 34l11 11 21-24"/></svg></div>
-      <h2 style="font-size:19px">طلبك جاهز للإرسال</h2>
+      <h2 style="font-size:19px">دي معاينة الطلب</h2>
       <p style="color:var(--muted);font-size:13.5px;margin:6px 0 0">رقم الطلب #${o.id} — إجمالي ${egp(o.total)}</p>
     </div>
     <div class="card">
-      <div style="font-size:13px;font-weight:700;margin-bottom:8px">الرسالة اللي هتتبعت لصاحب المحل</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px">شكل الرسالة الجاهزة لصاحب المحل (للعرض فقط)</div>
       <div class="msgbox" id="msg">${esc(msg)}</div>
       <div class="stack" style="margin-top:12px">
-        <a class="btn" href="${waLink(msg)}" target="_blank" rel="noopener">افتح واتساب وابعت الطلب</a>
+        <button class="btn" type="button" disabled>ده شكل الإرسال في النسخة الحقيقية</button>
         <button class="btn ghost sm" onclick="copyOrder()">انسخ الطلب</button>
         <button class="btn ghost sm" onclick="go('#/')">رجوع للمتجر</button>
       </div>
     </div>
-    <div class="wa-note">الطلب محفوظ على المتصفح ده، وصاحب المحل يشوفه من لوحة التحكم.</div>
+    <div class="wa-note">مفيش أي رسالة بتخرج من الصفحة دي. الطلب اتحفظ على المتصفح ده بس، وبيظهر في لوحة صاحب المحل.</div>
   </div>`;
 }
 function copyOrder(){

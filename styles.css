@@ -110,7 +110,9 @@ a{color:inherit;text-decoration:none}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:15px;background:var(--green);color:#fff;font-weight:700;font-size:15.5px;box-shadow:0 8px 18px rgba(47,107,79,.22)}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;font-weight:500}
 .btn.terra{background:var(--terra);box-shadow:0 8px 18px rgba(196,85,43,.22)}
-.btn:disabled{opacity:.45;box-shadow:none}
+.btn:disabled{opacity:.55;box-shadow:none;background:#E7DFD4;color:#7C6A5B;cursor:not-allowed}
+.notice-banner{background:#FFF1D8;border:1px solid #F2DEBB;color:#7A4E12;border-radius:14px;padding:11px 13px;font-size:13px;font-weight:700;margin-bottom:12px;text-align:center}
+.demo-note{background:#FFF1D8;border:1px solid #F2DEBB;color:#7A4E12;border-radius:12px;padding:9px 12px;font-size:12.5px;margin-bottom:12px}
 .btn.sm{padding:11px;font-size:14px;border-radius:12px}
 
 /* forms */
@@ -156,5 +158,5 @@ a{color:inherit;text-decoration:none}
 .done-wrap .tick svg{width:40px;height:40px}
 .msgbox{background:#F3F7F4;border:1px dashed #C6DCCF;border-radius:14px;padding:12px;font-size:13px;white-space:pre-wrap;text-align:start;line-height:1.7;color:#2F4A3C}
 .contact{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:16px;font-size:13px;color:var(--muted)}
-.contact a{font-weight:700;color:var(--green-d);background:#F3F7F4;border:1px solid #DCEAE1;padding:5px 12px;border-radius:10px;letter-spacing:.4px}
+.contact .phonechip{font-weight:700;color:var(--green-d);background:#F3F7F4;border:1px solid #DCEAE1;padding:5px 12px;border-radius:10px;letter-spacing:.4px}
 .footnote{text-align:center;font-size:11.5px;color:#A08D7C;padding:14px 0 8px}

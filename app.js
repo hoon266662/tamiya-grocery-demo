@@ -5,8 +5,8 @@ const K = {
 };
 const STORE_NAME = 'بقالة النور';
 const STORE_AREA = 'مركز طاميّة — الفيوم';
-const PHONE_LOCAL = '01000314562';
-const PHONE_INTL  = '201000314562';
+/* رقم تجريبي غير حقيقي — بيتغير من هنا لرقم المحل الحقيقي وقت التشغيل الفعلي */
+const PHONE_LOCAL = '01000000000';
 
 const state = { cat:'all', q:'', adminTab:'products', addOpen:false };
 
@@ -97,7 +97,7 @@ function headerHTML(){
         </svg>
       </button>
     </div>
-    <div class="demo-strip"><b>نسخة تجريبية:</b> الأسعار والأصناف للعرض فقط، ومفيش دفع أونلاين</div>
+    <div class="demo-strip"><b>نسخة تجريبية:</b> الأسعار للعرض فقط، ومفيش دفع أونلاين، ومفيش أي طلب بيتبعت لأي حد</div>
   </header>`;
 }
 
@@ -192,9 +192,10 @@ function renderHome(){
     </div>
     <div id="products">${gridHTML()}</div>
     <div class="contact">
-      <span>للتواصل مع المحل</span>
-      <a href="https://wa.me/${PHONE_INTL}" target="_blank" rel="noopener" dir="ltr">${PHONE_LOCAL}</a>
+      <span>رقم المحل (تجريبي)</span>
+      <span class="phonechip" dir="ltr">${PHONE_LOCAL}</span>
     </div>
+    <div class="footnote" style="padding-top:0">الرقم ده تجريبي للعرض — مش رقم حقيقي</div>
     <div class="footnote">نسخة تجريبية للعرض — البيانات محفوظة على المتصفح فقط</div>
   </div>`;
 }

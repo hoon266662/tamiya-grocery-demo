@@ -74,7 +74,7 @@ function adminOrdersHTML(){
     <svg viewBox="0 0 64 64" fill="none" stroke="#B9A695" stroke-width="3"><path d="M16 12h32v40l-6-4-6 4-6-4-6 4-8-4z"/><path d="M24 24h16M24 32h16M24 40h9"/></svg>
     <div>لسه مفيش طلبات محفوظة على الجهاز ده.</div>
   </div>`;
-  return list.map(o=>`<div class="order">
+  return `<div class="notice-banner" style="text-align:start">دي طلبات تجريبية محفوظة على المتصفح ده بس — مفيش أي طلب بيوصل من الصفحة دي.</div>` + list.map(o=>`<div class="order">
     <div style="display:flex;align-items:center;gap:8px">
       <b>طلب #${o.id}</b>
       <span class="muted" style="margin-inline-start:auto">${new Date(o.ts).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})}</span>
