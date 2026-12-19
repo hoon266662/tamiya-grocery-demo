@@ -54,7 +54,7 @@ function renderCartPage(){
         const q = Number(c[p.id]);
         return `<div class="crow">
           <div class="thumb">${iconHTML(p,34)}</div>
-          <div class="info"><b>${esc(p.name)}</b><span>${egp(p.price)} / ${esc(p.unit||'')}</span></div>
+          <div class="info"><b>${esc(p.name)}</b><span>${p.brand ? '«' + esc(p.brand) + '» · ' : ''}${egp(p.price)} / ${esc(p.unit||'')}</span></div>
           <div class="right">
             <div class="p">${egp(p.price*q)}</div>
             <div class="stepper"><button data-dec="${p.id}" aria-label="تقليل">−</button><b>${q}</b><button data-inc="${p.id}" aria-label="زيادة">+</button></div>
@@ -111,7 +111,7 @@ function renderCheckoutPage(){
         </div>
       </div>
       <div class="card" style="margin-top:12px">
-        ${list.map(p=>`<div class="sumrow"><span>${esc(p.name)} × ${Number(c[p.id])}</span><span>${egp(p.price*Number(c[p.id]))}</span></div>`).join('')}
+        ${list.map(p=>`<div class="sumrow"><span>${esc(p.name)}${p.brand?' «'+esc(p.brand)+'»':''} × ${Number(c[p.id])}</span><span>${egp(p.price*Number(c[p.id]))}</span></div>`).join('')}
         <div class="sumrow big"><span>الإجمالي</span><span>${egp(total)}</span></div>
       </div>
       <div class="paybox" style="margin-top:12px">

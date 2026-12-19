@@ -26,15 +26,21 @@ function adminLoginHTML(){
 }
 
 function adminProductsHTML(){
-  const list = products();
+  const all = products();
+  const list = (state.adminCat && state.adminCat !== 'all') ? all.filter(p => p.cat === state.adminCat) : all;
   return `<div class="card">
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-      <div style="font-size:14px;font-weight:700">الأصناف (${list.length})</div>
+      <div style="font-size:14px;font-weight:700">الأصناف (${all.length})</div>
       <button class="btn sm" style="width:auto;margin-inline-start:auto;padding:8px 14px;box-shadow:none" onclick="state.addOpen=!state.addOpen;render()">+ منتج جديد</button>
     </div>
+    <select id="adminCat" style="width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;background:#FFFDFA;font-size:13px;margin-bottom:10px">
+      <option value="all" ${(!state.adminCat||state.adminCat==='all')?'selected':''}>كل الأقسام (${all.length})</option>
+      ${CATS.map(c=>`<option value="${c.id}" ${state.adminCat===c.id?'selected':''}>${c.name} (${all.filter(p=>p.cat===c.id).length})</option>`).join('')}
+    </select>
     ${state.addOpen ? `
     <form id="addForm" style="background:#FBF7F0;border:1px dashed var(--line);border-radius:14px;padding:11px;margin:8px 0 12px">
       <div class="field" style="margin-bottom:8px"><input name="name" placeholder="اسم المنتج" required></div>
+      <div style="margin-bottom:8px"><input name="brand" placeholder="الماركة (اختياري)" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
         <input name="price" placeholder="السعر" inputmode="decimal" required style="border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff">
         <input name="unit" placeholder="الوحدة (كيلو، علبة…)" style="border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff">
@@ -50,6 +56,7 @@ function adminProductsHTML(){
       <div class="thumb" style="background:${catOf(p.cat).color}14">${iconHTML(p,26)}</div>
       <div class="fields">
         <input class="w" value="${esc(p.name)}" data-pid="${p.id}" data-f="name" aria-label="اسم المنتج">
+        <input value="${esc(p.brand||'')}" data-pid="${p.id}" data-f="brand" aria-label="الماركة" placeholder="الماركة (اختياري)">
         <div class="sub">
           <input value="${p.price}" data-pid="${p.id}" data-f="price" inputmode="decimal" aria-label="السعر">
           <input value="${esc(p.unit||'')}" data-pid="${p.id}" data-f="unit" aria-label="الوحدة" placeholder="الوحدة">
@@ -145,9 +152,9 @@ document.addEventListener('submit', e=>{
     const price = Number(arDigits(f.price.value).replace(/[^\d.]/g,''));
     if(!name || !isFinite(price) || price <= 0){ toast('اكتب اسم وسعر صح'); return; }
     const list = products();
-    const shapeByCat = { veg:'fruit', dairy:'box', dry:'bag', clean:'bottle', bakery:'bread', drinks:'carton' };
-    const colorByCat = { veg:'#D9432F', dairy:'#2F6F8F', dry:'#C39A3E', clean:'#4C7FBF', bakery:'#D9A85F', drinks:'#E8811F' };
-    list.unshift({ id:'x'+Date.now().toString(36), cat:f.cat.value, name, unit:f.unit.value.trim()||'قطعة', price,
+    const shapeByCat = { veg:'fruit', dairy:'box', dry:'bag', oils:'bottle', canned:'can', frozen:'frozen', spices:'spice', bakery:'bread', drinks:'carton', clean:'bottle', care:'pump' };
+    const colorByCat = { veg:'#D9432F', dairy:'#2F6F8F', dry:'#C39A3E', oils:'#E8C24A', canned:'#B24A3A', frozen:'#3B7FA6', spices:'#9C5B2A', bakery:'#D9A85F', drinks:'#E8811F', clean:'#4C7FBF', care:'#8E6BB5' };
+    list.unshift({ id:'x'+Date.now().toString(36), cat:f.cat.value, name, brand:(f.brand.value||'').trim(), unit:f.unit.value.trim()||'قطعة', price,
       shape: shapeByCat[f.cat.value]||'box', c1: colorByCat[f.cat.value]||'#B07A2A', c2:'#6E9B52', oos:false });
     saveProducts(list);
     state.addOpen = false; render(); toast('اتضاف المنتج');
@@ -164,6 +171,7 @@ document.addEventListener('submit', e=>{
 
 document.addEventListener('change', e=>{
   const t = e.target;
+  if(t.id === 'adminCat'){ state.adminCat = t.value; render(); return; }
   if(!t.dataset || !t.dataset.pid || !t.dataset.f) return;
   const list = products();
   const p = list.find(x=>x.id === t.dataset.pid);
@@ -174,6 +182,7 @@ document.addEventListener('change', e=>{
   else if(f === 'cat'){ p.cat = t.value; }
   else if(f === 'name'){ if(t.value.trim()) p.name = t.value.trim(); else { t.value = p.name; return; } }
   else if(f === 'unit'){ p.unit = t.value.trim(); }
+  else if(f === 'brand'){ p.brand = t.value.trim(); }
   saveProducts(list);
   toast('اتحفظ');
   if(f === 'price' || f === 'oos' || f === 'cat') render();

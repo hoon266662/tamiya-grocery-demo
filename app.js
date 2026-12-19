@@ -1,6 +1,6 @@
 /* بقالة النور — منطق المتجر (نسخة تجريبية، بيانات على المتصفح) */
 const K = {
-  products:'bqala_products_v1', cart:'bqala_cart_v1', orders:'bqala_orders_v1',
+  products:'bqala_products_v2', cart:'bqala_cart_v2', orders:'bqala_orders_v1',
   pass:'bqala_pass_v1', seq:'bqala_seq_v1', auth:'bqala_auth'
 };
 const STORE_NAME = 'بقالة النور';
@@ -133,7 +133,7 @@ function productCard(p){
     ${p.oos?'<span class="oos">خلص</span>':''}
     <div class="thumb" style="background:${c.color}14">${iconHTML(p,56)}</div>
     <h4 class="name">${esc(p.name)}</h4>
-    <div class="unit">${esc(p.unit||'')}</div>
+    <div class="unit">${p.brand ? '«' + esc(p.brand) + '» · ' : ''}${esc(p.unit||'')}</div>
     <div class="foot">
       <div class="price">${egp(p.price)}</div>
       ${foot}
@@ -144,7 +144,7 @@ function productCard(p){
 function gridHTML(){
   const q = norm(state.q);
   const list = products().filter(p =>
-    (state.cat === 'all' || p.cat === state.cat) && (!q || norm(p.name).includes(q))
+    (state.cat === 'all' || p.cat === state.cat) && (!q || norm(p.name + ' ' + (p.brand || '')).includes(q))
   );
   if(!list.length){
     return `<div class="empty">
@@ -204,7 +204,7 @@ function updateCount(){
   const el = document.getElementById('count');
   if(!el) return;
   const q = norm(state.q);
-  const n = products().filter(p => (state.cat==='all'||p.cat===state.cat) && (!q || norm(p.name).includes(q))).length;
+  const n = products().filter(p => (state.cat==='all'||p.cat===state.cat) && (!q || norm(p.name + ' ' + (p.brand||'')).includes(q))).length;
   el.textContent = n + ' صنف';
 }
 
