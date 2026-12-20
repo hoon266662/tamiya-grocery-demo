@@ -1,6 +1,12 @@
 /* لوحة صاحب المحل — كل تعديل بيروح لقاعدة البيانات المشتركة فوراً */
 const A = { list: [], cat: 'all', addOpen: false, loaded: false, busy: false };
 
+async function adminRpc(fn, args){
+  const r = await sbRpc(fn, args);
+  if(r && r.ok === false) throw new Error(r.error || 'مش قادر أكمّل');
+  return r ? r.data : null;
+}
+
 function adminSession(){
   try{ return JSON.parse(sessionStorage.getItem(K.admin) || 'null'); }catch(e){ return null; }
 }
@@ -10,7 +16,7 @@ function adminLogin(){
   if(!pin){ document.getElementById('pw').closest('.field').classList.add('bad'); return; }
   const btn = f.querySelector('button');
   btn.disabled = true; btn.textContent = 'بيدخل…';
-  sbRpc('grocery_admin_check', { p_shop: SHOP_SLUG, p_pin: pin }).then(shop=>{
+  adminRpc('grocery_admin_check', { p_shop: SHOP_SLUG, p_pin: pin }).then(shop=>{
     sessionStorage.setItem(K.admin, JSON.stringify({ pin: pin, name: shop.name }));
     A.loaded = false; A.list = [];
     render(); toast('أهلاً بيك — أنت في لوحة المحل');
@@ -48,7 +54,7 @@ async function loadAdminProducts(){
   const s = adminSession(); if(!s) return;
   A.busy = true; render();
   try{
-    const rows = await sbRpc('grocery_admin_products', { p_shop: SHOP_SLUG, p_pin: s.pin });
+    const rows = await adminRpc('grocery_admin_products', { p_shop: SHOP_SLUG, p_pin: s.pin });
     A.list = Array.isArray(rows) ? rows : [];
     A.loaded = true;
   }catch(e){
@@ -62,7 +68,7 @@ async function loadAdminProducts(){
 async function adminPatch(id, patch){
   const s = adminSession(); if(!s) return;
   try{
-    const row = await sbRpc('grocery_admin_save', { p_shop: SHOP_SLUG, p_pin: s.pin, p_id: Number(id), p_patch: patch });
+    const row = await adminRpc('grocery_admin_save', { p_shop: SHOP_SLUG, p_pin: s.pin, p_id: Number(id), p_patch: patch });
     const i = A.list.findIndex(p => String(p.id) === String(id));
     if(i >= 0) A.list[i] = row;
     toast('اتحفظ على السيرفر ✓');
@@ -210,7 +216,7 @@ document.addEventListener('submit', e=>{
     const shapeByCat = { veg:'fruit', dairy:'box', dry:'bag', oils:'bottle', canned:'can', frozen:'frozen', spices:'spice', bakery:'bread', drinks:'carton', clean:'bottle', care:'pump' };
     const colorByCat = { veg:'#D9432F', dairy:'#2F6F8F', dry:'#C39A3E', oils:'#E8C24A', canned:'#B24A3A', frozen:'#3B7FA6', spices:'#9C5B2A', bakery:'#D9A85F', drinks:'#E8811F', clean:'#4C7FBF', care:'#8E6BB5' };
     const cat = f.cat.value;
-    sbRpc('grocery_admin_add', {
+    adminRpc('grocery_admin_add', {
       p_shop: SHOP_SLUG, p_pin: s.pin, p_cat: cat, p_name: name,
       p_brand: (f.brand.value||'').trim(), p_unit: (f.unit.value||'').trim() || 'قطعة',
       p_price: price, p_old_price: null, p_offer: null,
@@ -226,7 +232,7 @@ document.addEventListener('submit', e=>{
     const s = adminSession(); if(!s) return;
     const nw = (f.nw.value || '').trim();
     if(nw.length < 4){ toast('الرقم الجديد ٤ أرقام على الأقل'); return; }
-    sbRpc('grocery_admin_shop', { p_shop: SHOP_SLUG, p_pin: s.pin, p_name: null, p_city: null, p_phone: null, p_welcome: null, p_new_pin: nw })
+    adminRpc('grocery_admin_shop', { p_shop: SHOP_SLUG, p_pin: s.pin, p_name: null, p_city: null, p_phone: null, p_welcome: null, p_new_pin: nw })
       .then(()=>{ sessionStorage.setItem(K.admin, JSON.stringify({ pin: nw, name: s.name })); toast('اتغيّر الرقم السري ✓'); })
       .catch(err=>toast('مش قادر: ' + err.message));
     return;
@@ -234,7 +240,7 @@ document.addEventListener('submit', e=>{
   if(f.id === 'shopForm'){
     e.preventDefault();
     const s = adminSession(); if(!s) return;
-    sbRpc('grocery_admin_shop', {
+    adminRpc('grocery_admin_shop', {
       p_shop: SHOP_SLUG, p_pin: s.pin,
       p_name: f.name.value.trim(), p_city: f.city.value.trim(),
       p_phone: f.phone.value.trim(), p_welcome: f.welcome.value.trim(), p_new_pin: null
@@ -285,7 +291,7 @@ document.addEventListener('click', e=>{
   if(del){
     if(!confirm('تحذف الصنف ده من السيرفر؟')) return;
     const s = adminSession(); if(!s) return;
-    sbRpc('grocery_admin_delete', { p_shop: SHOP_SLUG, p_pin: s.pin, p_id: Number(del.dataset.pdel) })
+    adminRpc('grocery_admin_delete', { p_shop: SHOP_SLUG, p_pin: s.pin, p_id: Number(del.dataset.pdel) })
       .then(()=>{ A.list = A.list.filter(p => String(p.id) !== String(del.dataset.pdel)); render(); toast('اتحذف ✓'); Shop.refresh(); })
       .catch(err=>toast('مش قادر يحذف: ' + err.message));
   }
