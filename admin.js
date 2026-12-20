@@ -116,11 +116,12 @@ function kpi(label, value, note){
 
 function adminHomeHTML(){
   const s = stats();
-  return `<div class="kpis">
+  return `<div class="notice-banner" style="text-align:start">أرقام تجريبية للعرض — بتترجع لوحدها كل ٦ ساعات.</div>
+  <div class="kpis">
     ${kpi('مبيعات اليوم', money(s.todayTotal))}
     ${kpi('طلبات اليوم', s.todayCount)}
     ${kpi('أصناف قربت تخلص', s.low.length, 'أقل من ' + s.limit)}
-    ${kpi('ربح الشهر', money(s.monthProfit), s.missingCost ? 'فيه أصناف من غير تكلفة' : '')}
+    ${kpi('ربح إجمالي تقديري قبل المصاريف', money(s.monthProfit), s.missingCost ? 'فيه أصناف من غير تكلفة' : 'تقديري')}
   </div>
   ${s.out.length ? `<div class="card" style="margin-bottom:12px">
     <div class="card-h">خلص من المخزن (${s.out.length})</div>
@@ -228,7 +229,8 @@ function adminOrdersHTML(){
 function adminSalesHTML(){
   const s = stats();
   const days = Object.keys(s.byDay);
-  return `<div class="kpis two">
+  return `<div class="notice-banner" style="text-align:start">أرقام تجريبية للعرض — بتترجع لوحدها كل ٦ ساعات.</div>
+  <div class="kpis two">
     ${kpi('مبيعات اليوم', money(s.todayTotal), s.todayCount + ' طلب')}
     ${kpi('مبيعات الشهر', money(s.monthTotal), s.monthCount + ' طلب')}
   </div>
@@ -263,13 +265,15 @@ function adminProfitHTML(){
     const profit = cost === null ? null : (price - cost) * qty;
     return { name: p.name, qty: qty, price: price, cost: cost, profit: profit };
   }).filter(Boolean).sort((a,b)=>(b.profit||0)-(a.profit||0));
-  return `<div class="kpis two">
-    ${kpi('ربح الشهر', money(s.monthProfit), s.missingCost ? 'ناقص أصناف من غير تكلفة' : 'كل الأصناف ليها تكلفة')}
+  return `<div class="notice-banner" style="text-align:start">أرقام تجريبية للعرض — بتترجع لوحدها كل ٦ ساعات.</div>
+  <div class="kpis two">
+    ${kpi('ربح إجمالي تقديري قبل المصاريف', money(s.monthProfit), s.missingCost ? 'ناقص أصناف من غير تكلفة' : 'كل الأصناف ليها تكلفة')}
     ${kpi('مبيعات الشهر', money(s.monthTotal), s.monthCount + ' طلب')}
   </div>
+  <div class="hint" style="text-align:start;margin:-2px 0 10px">ده مش صافي الربح — المصاريف (إيجار، كهربا، مواصلات، وقت) مش محسوبة.</div>
   ${s.missingCost ? `<div class="notice-banner" style="text-align:start">فيه أصناف من غير سعر تكلفة — الأصناف دي مش داخلة في حساب الربح. حدّد التكلفة من تبويب الأصناف عشان الربح يبقى دقيق.</div>` : ''}
   <div class="card">
-    <div class="card-h">الربح لكل صنف (من طلبات المعاينة)</div>
+    <div class="card-h">الربح التقديري لكل صنف (من طلبات المعاينة)</div>
     ${rows.length ? rows.map(r=>`<div class="prow2">
       <span>${esc(r.name)}<i>${r.qty} × ${egp(r.price)}${r.cost===null?' · من غير تكلفة':' · التكلفة '+egp(r.cost)}</i></span>
       <b class="${r.profit===null?'muted':(r.profit>=0?'ok':'danger')}">${r.profit===null?'—':egp(r.profit)}</b>

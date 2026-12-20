@@ -1,5 +1,5 @@
 /* Service Worker — التطبيق يفتح أوفلاين، والأصناف بتتحدث لايف */
-const CACHE = 'bqala-2026-12-20c';
+const CACHE = 'bqala-2026-12-21a';
 const SHELL = [
   './',
   './index.html',
