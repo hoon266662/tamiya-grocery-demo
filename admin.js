@@ -61,7 +61,7 @@ async function loadAdmin(){
       adminRpc('grocery_admin_orders', { p_shop: SHOP_SLUG, p_pin: s.pin })
     ]);
     A.list = Array.isArray(rows) ? rows : [];
-    A.orders = Array.isArray(ords) ? ords : [];
+    A.orders = (Array.isArray(ords) ? ords : []).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     A.loaded = true;
   }catch(e){
     toast('مش قادر أجيب البيانات: ' + e.message);
