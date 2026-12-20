@@ -71,5 +71,7 @@ const Shop = {
     const cached = this.cacheGet();
     if(cached) this.apply(cached);
     await this.refresh();
+    /* إرجاع بيانات الديمو لو عدّى ٦ ساعات على آخر مرة (السيرفر بيتحقق من الوقت) */
+    try{ sbRpc('grocery_autoreset', {}).then(() => this.refresh()).catch(()=>{}); }catch(e){}
   }
 };

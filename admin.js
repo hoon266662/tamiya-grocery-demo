@@ -39,7 +39,7 @@ function adminLoginHTML(){
         </div>
         <button class="btn" type="submit">دخول</button>
       </form>
-      <div class="hint" style="text-align:center;margin-top:10px">الرقم السري التجريبي: <b>1234</b> — تقدر تغيّره من الإعدادات.</div>
+      <div class="hint" style="text-align:center;margin-top:10px">الرقم السري مع صاحب المحل — تقدر تغيّره من الإعدادات.</div>
     </div>
   </div>`;
 }

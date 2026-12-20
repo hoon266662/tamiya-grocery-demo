@@ -103,7 +103,7 @@ function headerHTML(){
         </button>
       </div>
     </div>
-    <div class="demo-strip"><span><b>نسخة تجريبية:</b> الأسعار للعرض فقط، ومفيش دفع أونلاين، ومفيش أي طلب بيتبعت لأي حد</span></div>
+    <div class="demo-strip"><span><b>نسخة تجريبية للعرض:</b> الأسعار للعرض فقط، مفيش دفع أونلاين، ومفيش أي طلب بيتبعت لأي حد</span></div>
   </header>`;
 }
 
@@ -177,7 +177,7 @@ function renderHome(){
     <section class="hero">
       <span class="blob"></span><span class="blob2"></span>
       <h2>بقالة البيت توصلك لحد الباب</h2>
-      <p>اطلب من موبايلك في دقيقة، وصاحب المحل يجهّز الطلب ويكلمك. الدفع عند الاستلام.</p>
+      <p>دي نسخة تجريبية للعرض — الطلب مش بيتبعت لأي حد. في النسخة الحقيقية الطلب بيوصل لصاحب المحل على واتساب.</p>
       <a class="cta" href="#products">اتفرج على الأصناف
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>
       </a>
