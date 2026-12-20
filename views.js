@@ -151,6 +151,12 @@ function submitOrder(){
   };
   const all = orders(); all.unshift(order); writeJSON(K.orders, all.slice(0,50));
   sessionStorage.setItem('bqala_last_order', JSON.stringify(order));
+  /* تسجيل معاينة الطلب في القاعدة: أصناف وإجمالي ووقت بس — مفيش أي بيانات شخصية */
+  sbRpc('grocery_order_preview', {
+    p_shop: SHOP_SLUG,
+    p_items: items.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+    p_total: order.total
+  }).catch(()=>{});
   localStorage.removeItem(K.cart);
   location.hash = '#/done';
 }
