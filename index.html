@@ -3,17 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FDF6EC">
+<meta name="theme-color" content="#2F6B4F">
+<meta name="description" content="بقالة النور — طاميّة: اطلب بقالة البيت من موبايلك. نسخة تجريبية للعرض.">
 <title>بقالة النور — طاميّة</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="head"></div>
 <main id="app"></main>
 <div id="cartbar" class="cartbar"></div>
+
+<audio id="welcomeAudio" src="welcome.mp3" preload="auto"></audio>
+
+<div id="welcome" class="welcome" hidden>
+  <div class="wcard">
+    <div class="wmark">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h36l-3 24a6 6 0 0 1-6 5H23a6 6 0 0 1-6-5z" fill="#fff"/>
+        <path d="M22 26c0-7 4-12 10-12s10 5 10 12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h2 id="wName">بقالة النور</h2>
+    <div class="wcity" id="wCity">طاميّة</div>
+    <p class="wtext" id="wText"></p>
+    <button class="btn" onclick="startWelcome(true)">اتفضل</button>
+    <button class="btn ghost sm" onclick="startWelcome(false)">اتفضل من غير صوت</button>
+    <div class="hint" style="text-align:center">زرار الصوت في أول الصفحة لو حبيت تسمع الترحيب تاني.</div>
+  </div>
+</div>
+
+<div id="audiobar" class="audiobar" hidden>
+  <div class="pill">
+    <span>بيشتغل الترحيب…</span>
+    <button onclick="stopWelcome()">إيقاف الصوت</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
 <script src="icons.js"></script>
-<script src="data.js"></script>
+<script src="store.js"></script>
 <script src="views.js"></script>
 <script src="admin.js"></script>
 <script src="app.js"></script>

@@ -1,4 +1,4 @@
-/* صفحات السلة، إتمام الطلب، التأكيد، ولوحة صاحب المحل */
+/* صفحات السلة، إتمام الطلب، التأكيد */
 
 function arDigits(s){
   return String(s||'').replace(/[٠-٩]/g, d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -8,11 +8,11 @@ function cleanPhone(s){
 }
 function orderMessage(o){
   const lines = [];
-  lines.push('طلب جديد من «' + STORE_NAME + ' — طاميّة»');
+  lines.push('طلب جديد من «' + shopName() + ' — ' + shopCity() + '»');
   lines.push('رقم الطلب: #' + o.id);
   lines.push('');
   o.items.forEach(it=>{
-    lines.push('• ' + it.qty + ' × ' + it.name + ' (' + it.unit + ') = ' + egp(it.price * it.qty));
+    lines.push('• ' + it.qty + ' × ' + it.name + (it.unit ? ' (' + it.unit + ')' : '') + ' = ' + egp(it.price * it.qty));
   });
   lines.push('');
   lines.push('عدد الأصناف: ' + o.items.reduce((a,b)=>a+b.qty,0));
@@ -26,16 +26,18 @@ function orderMessage(o){
   lines.push('الدفع عند الاستلام');
   return lines.join('\n');
 }
+function backBtn(hash){
+  return `<button class="back" onclick="go('${hash}')" aria-label="رجوع">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg></button>`;
+}
 
 /* ---------- السلة ---------- */
 function renderCartPage(){
   const c = cart();
-  const list = products().filter(p => c[p.id]);
+  const list = Shop.products.filter(p => c[p.id]);
   if(!list.length){
     return `<div class="wrap">
-      <div class="page-head"><button class="back" onclick="go('#/')" aria-label="رجوع">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg></button>
-        <h2>السلة</h2></div>
+      <div class="page-head">${backBtn('#/')}<h2>السلة</h2></div>
       <div class="card empty">
         <svg viewBox="0 0 64 64" fill="none" stroke="#B9A695" stroke-width="3"><path d="M12 20h40l-4 30a6 6 0 0 1-6 5H22a6 6 0 0 1-6-5z"/><path d="M22 20c0-8 4-12 10-12s10 4 10 12"/></svg>
         <div>السلة فاضية. اختار من الأصناف اللي تحت.</div>
@@ -45,10 +47,7 @@ function renderCartPage(){
   }
   const total = cartTotal(c);
   return `<div class="wrap">
-    <div class="page-head"><button class="back" onclick="go('#/')" aria-label="رجوع">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg></button>
-      <h2>السلة</h2><span style="font-size:12.5px;color:var(--muted);margin-inline-start:auto">${cartCount(c)} صنف</span>
-    </div>
+    <div class="page-head">${backBtn('#/')}<h2>السلة</h2><span style="font-size:12.5px;color:var(--muted);margin-inline-start:auto">${cartCount(c)} صنف</span></div>
     <div class="card">
       ${list.map(p=>{
         const q = Number(c[p.id]);
@@ -83,14 +82,11 @@ function renderCartPage(){
 /* ---------- إتمام الطلب ---------- */
 function renderCheckoutPage(){
   const c = cart();
-  const list = products().filter(p => c[p.id]);
+  const list = Shop.products.filter(p => c[p.id]);
   if(!list.length){ setTimeout(()=>go('#/cart'), 0); return '<div class="wrap"><div class="card empty">السلة فاضية</div></div>'; }
   const total = cartTotal(c);
   return `<div class="wrap">
-    <div class="page-head"><button class="back" onclick="go('#/cart')" aria-label="رجوع">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg></button>
-      <h2>إتمام الطلب</h2>
-    </div>
+    <div class="page-head">${backBtn('#/cart')}<h2>إتمام الطلب</h2></div>
     <form id="coForm" novalidate>
       <div class="notice-banner">متكتبش بياناتك الحقيقية، ده عرض تجريبي</div>
       <div class="card">
@@ -118,9 +114,7 @@ function renderCheckoutPage(){
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2F6B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 11h20"/></svg>
         <div>الدفع عند الاستلام — مفيش دفع أونلاين ومفيش تسجيل حساب.</div>
       </div>
-      <div style="margin-top:14px"><button class="btn" type="submit">معاينة الطلب (بدون إرسال)
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.2.1.4.1.6-.1l.9-1c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2z"/></svg>
-      </button></div>
+      <div style="margin-top:14px"><button class="btn" type="submit">معاينة الطلب (بدون إرسال)</button></div>
       <div class="wa-note">الطلب مش هيتبعت لأي حد. هتشوف شكل الرسالة الجاهزة على الشاشة بس.</div>
     </form>
   </div>`;
@@ -147,21 +141,21 @@ function submitOrder(){
   if(!ok){ const bad = document.querySelector('.field.bad input'); if(bad) bad.focus(); return; }
 
   const c = cart();
-  const items = products().filter(p=>c[p.id]).map(p=>({ id:p.id, name:p.name, unit:p.unit||'', price:p.price, qty:Number(c[p.id]) }));
+  const items = Shop.products.filter(p=>c[p.id]).map(p=>({ id:p.id, name:p.name, unit:p.unit||'', price:p.price, qty:Number(c[p.id]) }));
   const order = {
     id: nextOrderId(),
     ts: new Date().toISOString(),
-    items, total: cartTotal(c),
-    customer: { name, phone, address, notes }
+    items: items,
+    total: cartTotal(c),
+    customer: { name: name, phone: phone, address: address, notes: notes }
   };
   const all = orders(); all.unshift(order); writeJSON(K.orders, all.slice(0,50));
-  const msg = orderMessage(order);
   sessionStorage.setItem('bqala_last_order', JSON.stringify(order));
   localStorage.removeItem(K.cart);
   location.hash = '#/done';
 }
 
-/* ---------- التأكيد ---------- */
+/* ---------- المعاينة ---------- */
 function renderDonePage(){
   const raw = sessionStorage.getItem('bqala_last_order');
   const o = raw ? JSON.parse(raw) : (orders()[0] || null);
@@ -183,7 +177,7 @@ function renderDonePage(){
         <button class="btn ghost sm" onclick="go('#/')">رجوع للمتجر</button>
       </div>
     </div>
-    <div class="wa-note">مفيش أي رسالة بتخرج من الصفحة دي. الطلب اتحفظ على المتصفح ده بس، وبيظهر في لوحة صاحب المحل.</div>
+    <div class="wa-note">مفيش أي رسالة بتخرج من الصفحة دي.</div>
   </div>`;
 }
 function copyOrder(){

@@ -27,7 +27,7 @@ a{color:inherit;text-decoration:none}
 .brand h1{font-size:16.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand p{margin:0;font-size:12px;color:var(--muted)}
 .topbar .iconbtn{margin-inline-start:auto;width:42px;height:42px;border-radius:13px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none}
-.demo-strip{background:#FFF1D8;color:#7A4E12;font-size:12.5px;padding:7px 14px;text-align:center;border-bottom:1px solid #F2DEBB;display:flex;gap:6px;align-items:center;justify-content:center}
+.demo-strip{background:#FFF1D8;color:#7A4E12;font-size:12.5px;padding:7px 14px;text-align:center;border-bottom:1px solid #F2DEBB;line-height:1.5}
 .demo-strip b{font-weight:700}
 
 /* hero */
@@ -160,3 +160,29 @@ a{color:inherit;text-decoration:none}
 .contact{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:16px;font-size:13px;color:var(--muted)}
 .contact .phonechip{font-weight:700;color:var(--green-d);background:#F3F7F4;border:1px solid #DCEAE1;padding:5px 12px;border-radius:10px;letter-spacing:.4px}
 .footnote{text-align:center;font-size:11.5px;color:#A08D7C;padding:14px 0 8px}
+
+/* ===== إضافات: قاعدة بيانات مشتركة + PWA + الترحيب الصوتي ===== */
+.topbar .actions{display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex:none}
+.topbar .iconbtn{position:relative;margin-inline-start:0}
+.topbar .iconbtn .badge-n{position:absolute;top:-4px;inset-inline-end:-4px;background:var(--terra);color:#fff;font-size:10.5px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px;font-weight:700;border:2px solid var(--cream)}
+.pcard .offer{position:absolute;inset-inline-end:8px;top:8px;background:#FBE9DC;color:#B4552B;font-size:10.5px;padding:2px 7px;border-radius:7px;font-weight:700}
+.pcard .price{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.pcard .price s{font-size:11px;color:var(--muted);font-weight:500}
+.pcard .offerline{font-size:11px;color:#B4552B;background:#FBE9DC;border-radius:7px;padding:2px 6px;margin-bottom:6px;text-align:center;font-weight:700}
+.pcard.off{opacity:.72}
+.updated{text-align:center;font-size:11.5px;color:#A08D7C;padding:14px 0 2px}
+.welcome{position:fixed;inset:0;z-index:80;background:rgba(43,33,26,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:18px}
+.welcome[hidden]{display:none}
+.wcard{background:var(--cream);border-radius:24px;padding:22px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.wmark{width:76px;height:76px;border-radius:22px;background:var(--green);display:grid;place-items:center;margin:0 auto 12px}
+.wmark svg{width:46px;height:46px}
+.wcard h2{font-size:22px}
+.wcard .wcity{font-size:13px;color:var(--muted);margin-top:2px}
+.wcard .wtext{font-size:13.5px;color:#5C4B3D;margin:12px 0 16px;line-height:1.7}
+.wcard .btn{margin-bottom:8px}
+.audiobar{position:fixed;inset-inline:0;bottom:calc(88px + env(safe-area-inset-bottom));z-index:50;display:flex;justify-content:center;pointer-events:none}
+.audiobar[hidden]{display:none}
+.audiobar .pill{pointer-events:auto;display:flex;align-items:center;gap:10px;background:#2B211A;color:#fff;padding:8px 10px 8px 14px;border-radius:999px;font-size:12.5px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.audiobar button{background:#fff;color:#2B211A;font-weight:700;padding:6px 12px;border-radius:999px;font-size:12px}
+
+input[type=checkbox]{accent-color:var(--green)}
