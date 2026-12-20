@@ -1,5 +1,7 @@
 -- محاولات الدخول تتسجل فعلاً: الدوال بترجّع خطأ في JSON بدل ما ترمي استثناء
 -- (الاستثناء كان بيرجّع تسجيل المحاولة الفاشلة مع التراجع)
+drop function if exists public.grocery__pin_ok(text, text);
+
 create or replace function public.grocery__pin_ok(p_shop text, p_pin text)
 returns text language plpgsql security definer set search_path = public as $fn$
 declare fails int;
